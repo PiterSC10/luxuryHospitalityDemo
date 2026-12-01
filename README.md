@@ -43,13 +43,35 @@ Cloudflare Pages Free admite hasta 20.000 archivos y 25 MiB por recurso según l
 - **Reservas y cobros.** Conectar el proveedor elegido y usar su disponibilidad como fuente de verdad. Validar tarifas y disponibilidad en servidor. Para pagos, utilizar un checkout alojado, comprobación de webhooks e idempotencia. Confirmar reglas de cancelación y devoluciones con el negocio.
 - **Publicación definitiva.** Sustituir identidad y datos legales, añadir URLs bilingües con canonical y hreflang, sitemap y metadatos absolutos. Retirar noindex solo con autorización. Activar integraciones con credenciales en variables del servidor.
 
-| Alcance comercial | Presupuesto orientativo de desarrollo |
-|---|---:|
-| Web escaparate con marca definitiva, catálogo y captación de consultas | 1.500–2.800 € |
-| Bilingüe con CMS, cuentas de administración y gestión de catálogos y solicitudes | 3.200–5.800 € |
-| Disponibilidad, reservas, pagos y sincronización con proveedores | 6.500–12.000 €+ |
+## Precios orientativos de YourDesignGPT
 
-Estimaciones internas basadas en aproximadamente 30–55, 64–116 y 130–240 horas a 50 €/h, redondeadas. IVA, material audiovisual a medida, mantenimiento y tarifas de terceros irían aparte. Una publicación estática puede empezar con Cloudflare Pages Free. Como integraciones futuras, valorar niveles gratuitos de Supabase y Resend, un enlace de contacto a WhatsApp y cartografía adecuada al volumen. Las APIs de WhatsApp Business, el CRM comercial, el motor de reservas, las comisiones de Stripe, la cartografía con garantía de servicio y la IA son partidas opcionales que dependen del proveedor y del volumen. Ninguna está contratada.
+Cada paquete incluye el diseño, la configuración y la puesta en marcha. El desarrollo se paga una sola vez. Los importes son estimaciones, sin IVA, para un proyecto basado en esta demo con textos y material gráfico facilitados por el cliente.
+
+| Paquete | Desarrollo desde | Qué incluye y qué añade |
+|---|---:|---|
+| **Esencial** | **899 €** | Web corporativa de hasta 5 páginas en español, diseño móvil, galería, formulario de contacto, enlace a WhatsApp y SEO básico. |
+| **Profesional** | **1.499 €** | Todo lo anterior, más versión en inglés, vídeo de portada con material disponible y catálogo con filtros de hasta 12 fichas iniciales. |
+| **Premium** | **1.999 €** | Todo lo anterior, más hasta 24 fichas iniciales, panel con acceso seguro para editar el catálogo y solicitudes con fechas y preferencias. |
+
+### Coste anual para el cliente
+
+| Paquete | Dominio, alojamiento y servicios estimados | Mantenimiento opcional | Total anual con mantenimiento |
+|---|---:|---:|---:|
+| Esencial | 15–75 €/año · dominio y alojamiento estático | 180 €/año | **195–255 €/año** |
+| Profesional | 60–180 €/año · dominio, alojamiento y servicio de formularios | 300 €/año | **360–480 €/año** |
+| Premium | 150–360 €/año · dominio, alojamiento, base de datos y servicios de correo o copias | 540 €/año | **690–900 €/año** |
+
+El mantenimiento cubre revisiones técnicas, actualizaciones y pequeños cambios dentro del alcance acordado. Sin este servicio, se aplica únicamente el coste de infraestructura y servicios contratados. El primer año se suma el desarrollo inicial. Las cifras anuales son supuestos de bajo tráfico y dependen del proveedor y del uso. Las reservas en tiempo real, los pagos, el CRM y la producción audiovisual a medida se presupuestan aparte.
+
+### Coste interno estimado para YourDesignGPT
+
+| Paquete | Tiempo de trabajo al año | Coste interno de mantenimiento |
+|---|---:|---:|
+| Esencial | 2–3 h | **70–105 €/año** |
+| Profesional | 4–6 h | **140–210 €/año** |
+| Premium | 7–10 h | **245–350 €/año** |
+
+Cálculo a **35 €/h de coste interno**, con dominio, alojamiento y servicios de terceros facturados aparte al cliente. El cálculo excluye el desarrollo inicial, las incidencias extraordinarias y las ampliaciones de alcance.
 
 ## Archivos complementarios
 
