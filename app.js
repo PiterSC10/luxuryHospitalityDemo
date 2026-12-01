@@ -161,12 +161,19 @@ function render(){
    const control=$('[data-action=video]');
    let alternate=false;
    const mobile=matchMedia('(max-width: 650px)').matches;
+   const allowAutoplay=!motion.matches&&(mobile||!navigator.connection?.saveData);
+   if(mobile){
+     video.defaultMuted=true;
+     video.muted=true;
+     video.playsInline=true;
+     video.autoplay=allowAutoplay;
+   }
    video.src=mobile?brand.hero.mobile:brand.hero.desktop;
    video.addEventListener('playing',()=>video.classList.add('playing'));
    video.addEventListener('error',()=>{
      if(!alternate&&video.canPlayType('video/webm; codecs=vp9')){
        alternate=true;video.src=mobile?'/luxuryHospitalityDemo/media/hero-mobile.webm':'/luxuryHospitalityDemo/media/hero.webm';
-       if(!motion.matches&&!navigator.connection?.saveData)video.play().catch(sync);
+       if(allowAutoplay)video.play().catch(sync);
        return;
      }
      video.classList.remove('playing');control.hidden=true;
@@ -175,7 +182,9 @@ function render(){
    video.addEventListener('play',sync);
    video.addEventListener('pause',sync);
    sync();
-   if(!motion.matches&&!navigator.connection?.saveData){
+   if(allowAutoplay&&mobile){
+     video.play().catch(sync);
+   }else if(allowAutoplay){
      const poster=$('.hero img');
      const start=()=>{if(video.isConnected&&!motion.matches)video.play().catch(sync);};
      poster.decode().then(start,start);
