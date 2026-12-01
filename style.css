@@ -46,3 +46,21 @@ dialog[open]{animation:appear .24s both}.wordmark{animation:appear .36s both}.he
 [data-action=video]{min-width:9rem}
 
 footer:empty{display:none}
+
+/* Brand links and primary navigation */
+a.wordmark:is(:link,:visited,:hover,:focus,:active){text-decoration:none}
+.top nav{gap:clamp(.15rem,1vw,.85rem)}
+.top nav a,dialog nav a{
+  text-decoration:none;border:1px solid transparent;border-radius:4px;
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.top nav a{padding:.52rem .8rem;white-space:nowrap;letter-spacing:.045em;font-weight:600}
+.top nav a:hover,.top nav a[aria-current="page"]{
+  color:#f8e4c4;background:#f5f0e71c;border-color:#e5cda973
+}
+.top [data-action="menu"]{border-radius:4px;background:#15282555}
+.top [data-action="menu"]:hover{background:#e5cda9;color:#152825}
+dialog nav a{padding:.5rem .65rem;font-size:clamp(1rem,3.8vw,1.55rem)}
+dialog nav a:hover,dialog nav a[aria-current="page"]{
+  color:var(--dark);background:#e8dfd1;border-color:#c5a576
+}
