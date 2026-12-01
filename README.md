@@ -43,35 +43,25 @@ Cloudflare Pages Free admite hasta 20.000 archivos y 25 MiB por recurso según l
 - **Reservas y cobros.** Conectar el proveedor elegido y usar su disponibilidad como fuente de verdad. Validar tarifas y disponibilidad en servidor. Para pagos, utilizar un checkout alojado, comprobación de webhooks e idempotencia. Confirmar reglas de cancelación y devoluciones con el negocio.
 - **Publicación definitiva.** Sustituir identidad y datos legales, añadir URLs bilingües con canonical y hreflang, sitemap y metadatos absolutos. Retirar noindex solo con autorización. Activar integraciones con credenciales en variables del servidor.
 
-## Precios orientativos de YourDesignGPT
+## Paquetes web de YourDesignGPT
 
-Cada paquete incluye el diseño, la configuración y la puesta en marcha. El desarrollo se paga una sola vez. Los importes son estimaciones, sin IVA, para un proyecto basado en esta demo con textos y material gráfico facilitados por el cliente.
+Cada paquete tiene un **pago único de desarrollo** y una **cuota anual fija**. Importes sin IVA.
 
-| Paquete | Desarrollo desde | Qué incluye y qué añade |
-|---|---:|---|
-| **Esencial** | **899 €** | Web corporativa de hasta 5 páginas en español, diseño móvil, galería, formulario de contacto, enlace a WhatsApp y SEO básico. |
-| **Profesional** | **1.499 €** | Todo lo anterior, más versión en inglés, vídeo de portada con material disponible y catálogo con filtros de hasta 12 fichas iniciales. |
-| **Premium** | **1.999 €** | Todo lo anterior, más hasta 24 fichas iniciales, panel con acceso seguro para editar el catálogo y solicitudes con fechas y preferencias. |
+| Paquete | Desarrollo | Cuota anual | Qué incluye |
+|---|---:|---:|---|
+| **Esencial** | **899 €** | **120 €/año** | Hasta 5 páginas en español, diseño móvil, galería, formulario, enlace a WhatsApp y SEO básico. La cuota cubre el dominio, el servidor y los servicios incluidos en la web. |
+| **Profesional** | **1.499 €** | **199 €/año** | Todo lo de Esencial, más versión en inglés, vídeo de portada montado a medida y catálogo con filtros de hasta 12 fichas iniciales. La cuota cubre el dominio, el servidor y los servicios del catálogo y los formularios. |
+| **Premium** | **1.999 €** | **299 €/año** | Todo lo de Profesional, más hasta 24 fichas iniciales, favoritos, mapa, panel de edición y solicitudes con fechas y preferencias. La cuota cubre el dominio, el servidor, la base de datos del catálogo y los servicios incluidos. |
 
-### Coste anual para el cliente
+La cuota anual se aplica desde el primer año y cubre la infraestructura que necesita cada paquete. Las integraciones a medida, como reservas en tiempo real, pagos y sincronización con un CRM externo, se presupuestan aparte.
 
-| Paquete | Dominio, alojamiento y servicios estimados | Mantenimiento opcional | Total anual con mantenimiento |
-|---|---:|---:|---:|
-| Esencial | 15–75 €/año · dominio y alojamiento estático | 180 €/año | **195–255 €/año** |
-| Profesional | 60–180 €/año · dominio, alojamiento y servicio de formularios | 300 €/año | **360–480 €/año** |
-| Premium | 150–360 €/año · dominio, alojamiento, base de datos y servicios de correo o copias | 540 €/año | **690–900 €/año** |
+### ¿Cuánto valdría MAISON?
 
-El mantenimiento cubre revisiones técnicas, actualizaciones y pequeños cambios dentro del alcance acordado. Sin este servicio, se aplica únicamente el coste de infraestructura y servicios contratados. El primer año se suma el desarrollo inicial. Las cifras anuales son supuestos de bajo tráfico y dependen del proveedor y del uso. Las reservas en tiempo real, los pagos, el CRM y la producción audiovisual a medida se presupuestan aparte.
+**MAISON encaja en el paquete Premium: 1.999 € de desarrollo + 299 €/año. El total del primer año sería 2.298 € sin IVA.**
 
-### Coste interno estimado para YourDesignGPT
+El vídeo cinematográfico de 24 segundos se montó para la demo con clips licenciados y tiene versiones adaptadas a escritorio y móvil. El vídeo a medida entra desde Profesional. MAISON encaja en Premium porque también incluye 24 fichas de villas y embarcaciones, dos idiomas, filtros, favoritos, mapa, asistente concierge y panel de edición.
 
-| Paquete | Tiempo de trabajo al año | Coste interno de mantenimiento |
-|---|---:|---:|
-| Esencial | 2–3 h | **70–105 €/año** |
-| Profesional | 4–6 h | **140–210 €/año** |
-| Premium | 7–10 h | **245–350 €/año** |
-
-Cálculo a **35 €/h de coste interno**, con dominio, alojamiento y servicios de terceros facturados aparte al cliente. El cálculo excluye el desarrollo inicial, las incidencias extraordinarias y las ampliaciones de alcance.
+La demo publicada usa datos ficticios y guarda los cambios del panel en el navegador. La base de datos y el acceso seguro al panel corresponden a la implementación Premium para el cliente.
 
 ## Archivos complementarios
 
