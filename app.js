@@ -11,18 +11,18 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const money=value=>new Intl.NumberFormat(t('es-ES','en-IE'),{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
 const paths={villas:['Villas','Villas'],yates:['Yates','Yachts'],jets:['Jets privados','Private jets'],eventos:['Eventos','Events'],concierge:['Concierge','Concierge'],experiencias:['Experiencias','Experiences'],destinos:['Destinos','Destinations'],nosotros:['Sobre MAISON','About MAISON'],contacto:['Contacto','Contact'],faq:['Preguntas frecuentes','Frequently asked questions'],favoritos:['Favoritos','Favourites'],admin:['Administración demo','Demo administration'],privacidad:['Privacidad demo','Demo privacy'],legal:['Aviso legal demo','Demo legal notice'],cookies:['Cookies demo','Demo cookies']};
 const title=key=>t(...paths[key]);
-const a=(key,label=title(key),cls='')=>`<a class="${cls}" href="/${key}/">${label}</a>`;
-const logo=()=>`<a href="/" class="wordmark" aria-label="${escape(settings.name)} ${escape(settings.descriptor)} · ${t('Inicio','Home')}">${escape(settings.name)}<span>${escape(settings.descriptor)}</span></a>`;
+const a=(key,label=title(key),cls='')=>`<a class="${cls}" href="/luxuryHospitalityDemo/${key}/">${label}</a>`;
+const logo=()=>`<a href="/luxuryHospitalityDemo/" class="wordmark" aria-label="${escape(settings.name)} ${escape(settings.descriptor)} · ${t('Inicio','Home')}">${escape(settings.name)}<span>${escape(settings.descriptor)}</span></a>`;
 const btn=(label,action,cls='')=>`<button type="button" class="btn ${cls}" data-action="${action}">${label}</button>`;
 const photoAlt=name=>({villa:t('Villa contemporánea con piscina','Contemporary villa with pool'),pool:t('Piscina al aire libre','Outdoor swimming pool'),interior:t('Interior de una villa','Villa interior'),yacht:t('Embarcación en el mar','Boat at sea'),coast:t('Costa mediterránea','Mediterranean coast'),sea:t('Oleaje junto a la costa','Waves along the coast'),dining:t('Espacio preparado para un evento','Venue set up for an event'),jet:t('Aeronave en pista','Aircraft on the runway'),food:t('Interior de un restaurante','Restaurant interior')})[name]??'';
-const img=(name,alt=photoAlt(name),loading='lazy')=>`<img src="/media/${escape(name)}.webp" srcset="/media/${escape(name)}-small.webp 720w, /media/${escape(name)}.webp 1440w" sizes="(max-width: 550px) 90vw, (max-width: 850px) 45vw, 46vw" alt="${escape(alt)}" loading="${loading}" decoding="async">`;
+const img=(name,alt=photoAlt(name),loading='lazy')=>`<img src="/luxuryHospitalityDemo/media/${escape(name)}.webp" srcset="/luxuryHospitalityDemo/media/${escape(name)}-small.webp 720w, /luxuryHospitalityDemo/media/${escape(name)}.webp 1440w" sizes="(max-width: 550px) 90vw, (max-width: 850px) 45vw, 46vw" alt="${escape(alt)}" loading="${loading}" decoding="async">`;
 const cover=(title,desc)=>`<section class="section page-head"><span class="eyebrow">${escape(settings.name)} · ${t('Demostración','Demo')}</span><h1>${title}</h1>${desc?`<p class="lead">${desc}</p>`:''}</section>`;
 const demo=()=>t('Demostración comercial. Catálogo, precios y disponibilidad ficticios. Imágenes ilustrativas.','Commercial demo. Fictional listings, prices and availability. Illustrative images.');
-const parts=location.pathname.split('/').filter(Boolean);
+const parts=location.pathname.replace(/^\/luxuryHospitalityDemo(?=\/|$)/i, '').split('/').filter(Boolean);
 const [page,pathId]=parts;
 const id=pathId??new URLSearchParams(location.search).get('ficha');
 const featured=(kind,n)=>items.filter(item=>item.active&&item.kind===kind).slice(0,n);
-const link=item=>item.id.startsWith('demo-')?`/${item.kind}/?ficha=${encodeURIComponent(item.id)}`:`/${item.kind}/${item.id}/`;
+const link=item=>item.id.startsWith('demo-')?`/luxuryHospitalityDemo/${item.kind}/?ficha=${encodeURIComponent(item.id)}`:`/luxuryHospitalityDemo/${item.kind}/${item.id}/`;
 const save=item=>`<button type="button" class="save" data-save="${item.id}" aria-pressed="${favorites.includes(item.id)}" aria-label="${t('Guardar en favoritos','Save to favourites')}">${favorites.includes(item.id)?'♥':'♡'}</button>`;
 const price=item=>`${money(item.price)} / ${item.kind==='villas'?t('noche','night'):t('día','day')}`;
 const card=item=>`<article class="card"><a class="card-media" href="${link(item)}" tabindex="-1" aria-label="${escape(item.name)}">${img(item.photo,'')}</a>${save(item)}<h3><a href="${link(item)}">${escape(item.name)}</a></h3><p>${escape(item.zone)} · ${item.guests} ${t('personas','guests')} · ${price(item)}</p></article>`;
@@ -60,7 +60,7 @@ const descriptions={
   jets:[['Para viajes cortos con grupos reducidos.','For short flights with smaller groups.'],['Cabina más amplia para rutas regionales.','More cabin space on regional routes.'],['Espacio para grupos mayores y trayectos largos.','Space for larger groups and longer routes.'],['Pensado para trayectos intercontinentales.','Designed for intercontinental routes.']]
 };
 function home(){
- return `<section class="hero"><picture><source media="(max-width:650px)" srcset="/media/poster-mobile.webp"><img fetchpriority="high" src="/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas, navegación y experiencias privadas, desde Ibiza hasta la Costa del Sol.','Villas, yachting and private experiences, from Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
+ return `<section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas, navegación y experiencias privadas, desde Ibiza hasta la Costa del Sol.','Villas, yachting and private experiences, from Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
  <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('Una forma personal <em>de viajar.</em>','A personal way <em>to travel.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p>${a('nosotros',t('Conocer MAISON','Meet MAISON'))}</p></div></section>
  ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
  ${collection('villas',t('Refugios privados.','Private retreats.'))}
@@ -97,7 +97,7 @@ function matches(item,data){
 function details(item){
  const villa=item.kind==='villas';
  const info=villa?t(`${item.rooms} dormitorios · ${item.baths} baños · ${item.size} m² · ${item.pool?'Piscina privada':'Sin piscina'}`,`${item.rooms} bedrooms · ${item.baths} bathrooms · ${item.size} m² · ${item.pool?'Private pool':'No pool'}`):`${t(...types[item.type])} · ${item.size} m · ${item.rooms} ${t('cabinas','cabins')} · ${item.crew} ${t('tripulantes','crew')}`;
- return cover(escape(item.name),`${escape(item.zone)} · ${item.guests} ${t('personas','guests')} · ${price(item)}`)+`<section class="section"><div class="gallery"><img id="photo-large" src="/media/${item.photo}.webp" alt="${t('Imagen ilustrativa','Illustrative image')}"><div class="thumbs">${item.gallery.map((photo,i)=>`<button type="button" data-photo="${photo}" aria-label="${t('Ver foto','View photo')} ${i+1}">${img(photo)}</button>`).join('')}</div></div><div class="tools"><button class="btn" type="button" data-save="${item.id}" aria-pressed="${favorites.includes(item.id)}">${favorites.includes(item.id)?'♥':'♡'}</button>${btn(t('Compartir','Share'),'share')}${a('destinos',t('Ver mapa de zonas','View area map'),'btn')}</div><p class="lead">${villa?t('Una estancia privada para compartir días de sol, tardes en la terraza y cenas en casa.','A private retreat for sunny days, afternoons on the terrace and dinners at home.'):t('Una embarcación para descubrir la costa con un itinerario y un servicio adaptados al grupo.','A boat for discovering the coast with a route and service tailored to your group.')}</p><p class="lead">${info}</p><p>${villa?t('Cocina equipada, climatización y terraza. Chef, traslados y limpieza previa solicitud.','Equipped kitchen, climate control and terrace. Chef, transfers and housekeeping on request.'):t('Patrón, zona de sol y equipo básico para baño. Catering y ruta personalizada previa solicitud.','Skipper, sun deck and basic swimming equipment. Catering and custom routing on request.')}</p><p class="note">${demo()}</p><h2>${t('Consultar fechas','Check dates')}</h2>${form('listing',item)}</section>`;
+ return cover(escape(item.name),`${escape(item.zone)} · ${item.guests} ${t('personas','guests')} · ${price(item)}`)+`<section class="section"><div class="gallery"><img id="photo-large" src="/luxuryHospitalityDemo/media/${item.photo}.webp" alt="${t('Imagen ilustrativa','Illustrative image')}"><div class="thumbs">${item.gallery.map((photo,i)=>`<button type="button" data-photo="${photo}" aria-label="${t('Ver foto','View photo')} ${i+1}">${img(photo)}</button>`).join('')}</div></div><div class="tools"><button class="btn" type="button" data-save="${item.id}" aria-pressed="${favorites.includes(item.id)}">${favorites.includes(item.id)?'♥':'♡'}</button>${btn(t('Compartir','Share'),'share')}${a('destinos',t('Ver mapa de zonas','View area map'),'btn')}</div><p class="lead">${villa?t('Una estancia privada para compartir días de sol, tardes en la terraza y cenas en casa.','A private retreat for sunny days, afternoons on the terrace and dinners at home.'):t('Una embarcación para descubrir la costa con un itinerario y un servicio adaptados al grupo.','A boat for discovering the coast with a route and service tailored to your group.')}</p><p class="lead">${info}</p><p>${villa?t('Cocina equipada, climatización y terraza. Chef, traslados y limpieza previa solicitud.','Equipped kitchen, climate control and terrace. Chef, transfers and housekeeping on request.'):t('Patrón, zona de sol y equipo básico para baño. Catering y ruta personalizada previa solicitud.','Skipper, sun deck and basic swimming equipment. Catering and custom routing on request.')}</p><p class="note">${demo()}</p><h2>${t('Consultar fechas','Check dates')}</h2>${form('listing',item)}</section>`;
 }
 function service(key){
  const custom=key==='concierge'?read('services',[]):[];
@@ -127,7 +127,7 @@ function content(){
    case 'privacidad':return basic(title(page),`<p>${t('Los formularios son simulaciones locales. No se envían ni guardan sus campos. Si activas el mapa, el navegador solicita teselas a OpenStreetMap.','Forms are local simulations. Their fields are neither sent nor saved. When you enable the map your browser requests tiles from OpenStreetMap.')}</p>`);
    case 'legal':return basic(title(page),`<p>${demo()} ${t('MAISON es una marca ficticia. La demo no admite reservas, contratos ni pagos.','MAISON is a fictional brand. The demo does not accept bookings, contracts or payments.')}</p>`);
    case 'cookies':return basic(title(page),`<p>${t('El sitio utiliza almacenamiento local para idioma, favoritos y cambios de administración en este navegador. No instala publicidad ni analítica.','This site uses local storage for language, favourites and administrative changes in this browser. It has no advertising or analytics.')}</p>`);
-   default:return basic(t('Esta página no está disponible.','This page is unavailable.'),`<a class="btn filled" href="/">${t('Volver a inicio','Return home')}</a>`);
+   default:return basic(t('Esta página no está disponible.','This page is unavailable.'),`<a class="btn filled" href="/luxuryHospitalityDemo/">${t('Volver a inicio','Return home')}</a>`);
  }
 }
 function filterResults(){
@@ -165,7 +165,7 @@ function render(){
    video.addEventListener('playing',()=>video.classList.add('playing'));
    video.addEventListener('error',()=>{
      if(!alternate&&video.canPlayType('video/webm; codecs=vp9')){
-       alternate=true;video.src=mobile?'/media/hero-mobile.webm':'/media/hero.webm';
+       alternate=true;video.src=mobile?'/luxuryHospitalityDemo/media/hero-mobile.webm':'/luxuryHospitalityDemo/media/hero.webm';
        if(!motion.matches&&!navigator.connection?.saveData)video.play().catch(sync);
        return;
      }
@@ -215,8 +215,8 @@ async function liveMap(){
  const panel=$('#map-panel');
  if(!panel||mapInstance)return;
  mapAssets??=new Promise((resolve,reject)=>{
-   const css=document.createElement('link'); css.rel='stylesheet';css.href='/media/leaflet.css';document.head.append(css);
-   const script=document.createElement('script');script.src='/media/leaflet.js';
+   const css=document.createElement('link'); css.rel='stylesheet';css.href='/luxuryHospitalityDemo/media/leaflet.css';document.head.append(css);
+   const script=document.createElement('script');script.src='/luxuryHospitalityDemo/media/leaflet.js';
    script.onload=resolve;script.onerror=reject;document.head.append(script);
  });
  try{await mapAssets;}catch{panel.setAttribute('aria-label',t('Mapa esquemático','Schematic map'));return;}
@@ -265,7 +265,7 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button)return;
  if(button.dataset.action)action(button.dataset.action,button);
- if(button.dataset.photo)$('#photo-large').src=`/media/${button.dataset.photo}.webp`;
+ if(button.dataset.photo)$('#photo-large').src=`/luxuryHospitalityDemo/media/${button.dataset.photo}.webp`;
  if(button.dataset.zone)selectZone(button.dataset.zone);
  if(button.dataset.save){
    const id=button.dataset.save;

@@ -1,7 +1,7 @@
 export const brand = {
   name: 'MAISON', descriptor: 'LUXURY HOSPITALITY', developer: 'https://yourdesigngpt.es/',
   mode: 'demo', palette: { dark: '#152825', paper: '#f5f0e7', gold: '#c5a576' },
-  hero: { poster: 'poster', desktop: '/media/hero.mp4', mobile: '/media/hero-mobile.mp4' }
+  hero: { poster: 'poster', desktop: '/luxuryHospitalityDemo/media/hero.mp4', mobile: '/luxuryHospitalityDemo/media/hero-mobile.mp4' }
 };
 export const destinations = [
   ['Ibiza',38.91,1.43], ['Mallorca',39.57,2.65], ['Formentera',38.70,1.45],
