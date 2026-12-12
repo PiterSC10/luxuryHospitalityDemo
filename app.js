@@ -60,8 +60,8 @@ const descriptions={
   jets:[['Para viajes cortos con grupos reducidos.','For short flights with smaller groups.'],['Cabina más amplia para rutas regionales.','More cabin space on regional routes.'],['Espacio para grupos mayores y trayectos largos.','Space for larger groups and longer routes.'],['Pensado para trayectos intercontinentales.','Designed for intercontinental routes.']]
 };
 function home(){
- return `<section class="hero"><picture><source media="(max-width:650px)" srcset="/media/poster-mobile.webp"><img fetchpriority="high" src="/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas, navegación y experiencias privadas, desde Ibiza hasta la Costa del Sol.','Villas, yachting and private experiences, from Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
- <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('Una forma personal <em>de viajar.</em>','A personal way <em>to travel.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p>${a('nosotros',t('Conocer MAISON','Meet MAISON'))}</p></div></section>
+ return `<section class="hero"><picture><source media="(max-width:650px)" srcset="/media/poster-mobile.webp"><img fetchpriority="high" src="/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
+ <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('El Mediterráneo, <em>a tu ritmo.</em>','The Mediterranean, <em>at your pace.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p>${a('nosotros',t('Conocer MAISON','Meet MAISON'),'intro-link')}</p></div></section>
  ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
  ${collection('villas',t('Refugios privados.','Private retreats.'))}
  ${showcase('yates','yacht',t('El mar es tuyo.','The sea is yours.'),t('Encuentra una embarcación para un día de calas o una estancia a bordo.','Find a boat for a day in the coves or a longer stay aboard.'))}
@@ -326,8 +326,22 @@ document.addEventListener('submit',event=>{
    status.textContent=ok?t('Guardado en este navegador.','Saved in this browser.'):t('El navegador no permite guardar.','This browser prevented saving.');
  }
 });
-window.addEventListener('scroll',()=>{
+let scrollFrame=0;
+function updateScroll(){
+ scrollFrame=0;
  const max=document.documentElement.scrollHeight-innerHeight;
  $('.progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;
-},{passive:true});
+ const hero=$('.hero');
+ if(hero){
+   const progress=motion.matches?0:Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.6)));
+   hero.style.setProperty('--frame',String(progress*(2-progress)));
+ }
+}
+function queueScroll(){
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);
+}
+window.addEventListener('scroll',queueScroll,{passive:true});
+window.addEventListener('resize',queueScroll,{passive:true});
+motion.addEventListener('change',queueScroll);
 render();
+queueScroll();
