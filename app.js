@@ -11,7 +11,8 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const money=value=>new Intl.NumberFormat(t('es-ES','en-IE'),{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
 const paths={villas:['Villas','Villas'],yates:['Yates','Yachts'],jets:['Jets privados','Private jets'],eventos:['Eventos','Events'],concierge:['Concierge','Concierge'],experiencias:['Experiencias','Experiences'],destinos:['Destinos','Destinations'],nosotros:['Sobre MAISON','About MAISON'],contacto:['Contacto','Contact'],faq:['Preguntas frecuentes','Frequently asked questions'],favoritos:['Favoritos','Favourites'],admin:['Administración demo','Demo administration'],privacidad:['Privacidad demo','Demo privacy'],legal:['Aviso legal demo','Demo legal notice'],cookies:['Cookies demo','Demo cookies']};
 const title=key=>t(...paths[key]);
-const a=(key,label=title(key),cls='')=>`<a class="${cls}" href="/luxuryHospitalityDemo/${key}/"${page===key?' aria-current="page"':''}>${label}</a>`;
+const homeSections=new Set(["villas","yates","jets","experiencias","eventos","concierge","destinos","contacto","faq"]);
+const a=(key,label=title(key),cls='')=>`<a class="${cls}" href="${!page&&homeSections.has(key)?'#'+key:`/luxuryHospitalityDemo/${key}/`}"${page===key?' aria-current="page"':''}>${label}</a>`;
 const logo=()=>`<a href="/luxuryHospitalityDemo/" class="wordmark" aria-label="${escape(settings.name)} ${escape(settings.descriptor)} · ${t('Inicio','Home')}">${escape(settings.name)}<span>${escape(settings.descriptor)}</span></a>`;
 const btn=(label,action,cls='')=>`<button type="button" class="btn ${cls}" data-action="${action}">${label}</button>`;
 const photoAlt=name=>({villa:t('Villa contemporánea con piscina','Contemporary villa with pool'),pool:t('Piscina al aire libre','Outdoor swimming pool'),interior:t('Interior de una villa','Villa interior'),yacht:t('Embarcación en el mar','Boat at sea'),coast:t('Costa mediterránea','Mediterranean coast'),sea:t('Oleaje junto a la costa','Waves along the coast'),dining:t('Espacio preparado para un evento','Venue set up for an event'),jet:t('Aeronave en pista','Aircraft on the runway'),food:t('Interior de un restaurante','Restaurant interior')})[name]??'';
@@ -27,8 +28,8 @@ const save=item=>`<button type="button" class="save" data-save="${item.id}" aria
 const price=item=>`${money(item.price)} / ${item.kind==='villas'?t('noche','night'):t('día','day')}`;
 const card=item=>`<article class="card"><a class="card-media" href="${link(item)}" tabindex="-1" aria-label="${escape(item.name)}">${img(item.photo,'')}</a>${save(item)}<h3><a href="${link(item)}">${escape(item.name)}</a></h3><p>${escape(item.zone)} · ${item.guests} ${t('personas','guests')} · ${price(item)}</p></article>`;
 const grid=results=>results.length?`<div class="grid">${results.map(card).join('')}</div>`:`<p>${t('No hay resultados con esta selección.','There are no results for this selection.')}</p>`;
-const showcase=(key,photo,headline,description)=>`<section class="split">${img(photo)}<div><span class="eyebrow">${title(key)}</span><h2>${headline}</h2><p>${description}</p>${a(key,t('Descubrir','Discover'),'btn')}</div></section>`;
-const collection=(key,headline)=>`<section class="section"><div class="heading"><h2>${headline}</h2>${a(key,t('Ver colección','View collection'),'btn')}</div>${grid(featured(key,3))}</section>`;
+const showcase=(key,photo,headline,description)=>`<section class="split"${key==='yates'?'':` id="${key}" tabindex="-1"`}>${img(photo)}<div><span class="eyebrow">${title(key)}</span><h2>${headline}</h2><p>${description}</p>${key==='yates'?a('yates',t('Ver embarcaciones','View yachts'),'btn'):a('contacto',t('Consultar','Enquire'),'btn')}</div></section>`;
+const collection=(key,headline)=>{const rest=featured(key,items.length).slice(3);return `<section class="section maison-anchor" id="${key}" tabindex="-1"><div class="heading"><h2>${headline}</h2></div>${grid(featured(key,3))}${rest.length?`<details class="maison-more"><summary class="btn">${t('Ver colección completa','View full collection')}</summary>${grid(rest)}</details>`:''}</section>`;};
 const faq=()=>[
  [t('¿Puedo reservar desde la demo?','Can I book through the demo?'),t('Puedes simular una solicitud y revisar el resumen. No se envían solicitudes ni se efectúan reservas.','You can simulate an enquiry and review the summary. Nothing is sent or booked.')],
  [t('¿Los precios y las fotos corresponden a propiedades reales?','Are these photos and prices for real listings?'),t('Las imágenes son ilustrativas y los nombres, precios y calendarios son ficticios.','Images are illustrative. Listing names, prices and calendars are fictional.')],
@@ -60,8 +61,9 @@ const descriptions={
   jets:[['Para viajes cortos con grupos reducidos.','For short flights with smaller groups.'],['Cabina más amplia para rutas regionales.','More cabin space on regional routes.'],['Espacio para grupos mayores y trayectos largos.','Space for larger groups and longer routes.'],['Pensado para trayectos intercontinentales.','Designed for intercontinental routes.']]
 };
 function home(){
- return `<section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
- <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('El Mediterráneo, <em>a tu ritmo.</em>','The Mediterranean, <em>at your pace.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p>${a('nosotros',t('Conocer MAISON','Meet MAISON'),'intro-link')}</p></div></section>
+ return `<div class="maison-backdrop" aria-hidden="true" style="--maison-sea:url(/luxuryHospitalityDemo/media/yacht.webp)"></div><section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
+ <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('El Mediterráneo, <em>a tu ritmo.</em>','The Mediterranean, <em>at your pace.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p><a class="intro-link" href="#experiencias">${t('Explorar experiencias','Explore experiences')}</a></p></div></section>
+ <div class="maison-coast-window" aria-hidden="true"></div>
  ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
  ${collection('villas',t('Refugios privados.','Private retreats.'))}
  ${showcase('yates','yacht',t('El mar es tuyo.','The sea is yours.'),t('Encuentra una embarcación para un día de calas o una estancia a bordo.','Find a boat for a day in the coves or a longer stay aboard.'))}
@@ -71,7 +73,7 @@ function home(){
  ${showcase('concierge','food',t('Todo lo que rodea al viaje.','Everything around the journey.'),t('Traslados, mesas, chefs y planes personalizados.','Transfers, tables, chefs and tailored plans.'))}
  <section class="section"><div class="heading"><h2>${t('Escenas del Mediterráneo.','Mediterranean scenes.')}</h2><div class="tools">${btn('←','gallery-back')}${btn('→','gallery-next')}</div></div><div class="scroll-gallery" tabindex="0" aria-label="${t('Galería','Gallery')}">${['coast','pool','sea','dining'].map(p=>img(p)).join('')}</div></section>${map()}
  <section class="section intro"><h2>${t('De la idea al itinerario.','From idea to itinerary.')}</h2><ol><li>${t('Elige destino y fechas.','Choose destination and dates.')}</li><li>${t('Guarda tus villas y embarcaciones favoritas.','Save your favourite villas and yachts.')}</li><li>${t('Simula tu solicitud y revisa el resumen.','Simulate an enquiry and review the summary.')}</li></ol></section>
- <section class="section"><h2>${title('faq')}</h2>${faq()}</section><section class="section intro"><h2>${t('Imagina tu próxima escapada.','Imagine your next escape.')}</h2><div>${btn(t('Abrir asistente demo','Open demo assistant'),'assistant','filled')} ${a('contacto',title('contacto'),'btn')}</div></section><section class="section"><h2>${title('contacto')}</h2>${form()}</section>`;
+ <section class="section maison-anchor" id="faq" tabindex="-1"><h2>${title('faq')}</h2>${faq()}</section><section class="section intro"><h2>${t('Imagina tu próxima escapada.','Imagine your next escape.')}</h2><div>${btn(t('Abrir asistente demo','Open demo assistant'),'assistant','filled')} ${a('contacto',title('contacto'),'btn')}</div></section><section class="section maison-anchor" id="contacto" tabindex="-1"><h2>${title('contacto')}</h2>${form()}</section>`;
 }
 function listing(kind){
  const villa=kind==='villas';
@@ -271,6 +273,16 @@ async function action(key,button){
  }
 }
 document.addEventListener('click',event=>{
+ const anchor=event.target.closest('a[href^="#"]');
+ const target=anchor&&document.getElementById(anchor.hash.slice(1));
+ if(!page&&target&&anchor.hash!=='#main'&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+   event.preventDefault();
+   if(modal.open)modal.close();
+   if(location.hash!==anchor.hash)history.pushState(null,'',anchor.hash);
+   if(target.hasAttribute('tabindex'))target.focus({preventScroll:true});
+   target.scrollIntoView({behavior:motion.matches?'auto':'smooth'});
+   return;
+ }
  const button=event.target.closest('button');
  if(!button)return;
  if(button.dataset.action)action(button.dataset.action,button);
@@ -332,6 +344,7 @@ function updateScroll(){
  const max=document.documentElement.scrollHeight-innerHeight;
  $('.progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;
  const hero=$('.hero');
+ $('.top').classList.toggle('is-scrolled',scrollY>35);
  if(hero){
    const progress=motion.matches?0:Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.6)));
    hero.style.setProperty('--frame',String(progress*(2-progress)));
@@ -345,3 +358,6 @@ window.addEventListener('resize',queueScroll,{passive:true});
 motion.addEventListener('change',queueScroll);
 render();
 queueScroll();
+if(!page&&location.hash){
+ requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}
