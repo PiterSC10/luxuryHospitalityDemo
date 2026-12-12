@@ -61,7 +61,7 @@ const descriptions={
   jets:[['Para viajes cortos con grupos reducidos.','For short flights with smaller groups.'],['Cabina más amplia para rutas regionales.','More cabin space on regional routes.'],['Espacio para grupos mayores y trayectos largos.','Space for larger groups and longer routes.'],['Pensado para trayectos intercontinentales.','Designed for intercontinental routes.']]
 };
 function home(){
- return `<div class="maison-backdrop" aria-hidden="true" style="--maison-sea:url(/luxuryHospitalityDemo/media/yacht.webp)"></div><section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video muted loop playsinline preload="none" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
+ return `<div class="maison-backdrop" aria-hidden="true" style="--maison-sea:url(/luxuryHospitalityDemo/media/yacht.webp)"></div><section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
  <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('El Mediterráneo, <em>a tu ritmo.</em>','The Mediterranean, <em>at your pace.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p><a class="intro-link" href="#experiencias">${t('Explorar experiencias','Explore experiences')}</a></p></div></section>
  <div class="maison-coast-window" aria-hidden="true"></div>
  ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
@@ -163,19 +163,15 @@ function render(){
    const control=$('[data-action=video]');
    let alternate=false;
    const mobile=matchMedia('(max-width: 650px)').matches;
-   const allowAutoplay=!motion.matches&&(mobile||!navigator.connection?.saveData);
-   if(mobile){
-     video.defaultMuted=true;
-     video.muted=true;
-     video.playsInline=true;
-     video.autoplay=allowAutoplay;
-   }
+   video.defaultMuted=true;
+   video.muted=true;
+   video.playsInline=true;
    video.src=mobile?brand.hero.mobile:brand.hero.desktop;
    video.addEventListener('playing',()=>video.classList.add('playing'));
    video.addEventListener('error',()=>{
      if(!alternate&&video.canPlayType('video/webm; codecs=vp9')){
        alternate=true;video.src=mobile?'/luxuryHospitalityDemo/media/hero-mobile.webm':'/luxuryHospitalityDemo/media/hero.webm';
-       if(allowAutoplay)video.play().catch(sync);
+       video.play().catch(sync);
        return;
      }
      video.classList.remove('playing');control.hidden=true;
@@ -184,13 +180,7 @@ function render(){
    video.addEventListener('play',sync);
    video.addEventListener('pause',sync);
    sync();
-   if(allowAutoplay&&mobile){
-     video.play().catch(sync);
-   }else if(allowAutoplay){
-     const poster=$('.hero img');
-     const start=()=>{if(video.isConnected&&!motion.matches)video.play().catch(sync);};
-     poster.decode().then(start,start);
-   }
+   video.play().catch(sync);
  }
  if(!motion.matches&&'IntersectionObserver' in window){
    const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('scroll-in');obs.unobserve(entry.target);}}),{threshold:.12});
