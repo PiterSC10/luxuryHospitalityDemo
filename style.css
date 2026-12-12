@@ -64,3 +64,36 @@ dialog nav a{padding:.5rem .65rem;font-size:clamp(1rem,3.8vw,1.55rem)}
 dialog nav a:hover,dialog nav a[aria-current="page"]{
   color:var(--dark);background:#e8dfd1;border-color:#c5a576
 }
+
+/* MAISON editorial polish */
+.hero{
+  transform-origin:50% 12%;
+  transform:translateY(calc(var(--frame,0)*2.5svh)) scale(calc(1 - var(--frame,0)*.095));
+  border-radius:calc(var(--frame,0)*18px);
+}
+#maison.intro{
+  background:var(--paper);
+  padding-block:clamp(4.5rem,10vw,9rem);
+  border-bottom:1px solid #c9b9a580;
+}
+#maison .eyebrow{display:flex;align-items:center;gap:.9rem;color:#785b3e}
+#maison .eyebrow::before{content:'';width:2.2rem;height:1px;background:#a38359}
+#maison .intro-link{display:inline-block;font-size:.84rem;font-weight:600;letter-spacing:.045em;border-bottom:1px solid #a38359;padding-bottom:.25rem;text-decoration:none}
+#maison .intro-link:hover{color:#785b3e}
+.card-media{border-radius:4px}
+.card:focus-within .card-media img{transform:scale(1.035)}
+.card h3{margin-top:.95rem}
+.card p{color:#60564a;line-height:1.55}
+.section .heading{padding-bottom:.8rem;border-bottom:1px solid #c9b9a580}
+@media(max-width:650px){
+  .hero{
+    transform:translateY(calc(var(--frame,0)*1.5svh)) scale(calc(1 - var(--frame,0)*.045));
+    border-radius:calc(var(--frame,0)*12px);
+  }
+  #maison.intro{gap:1.45rem;padding-block:4.25rem}
+  #maison.intro p:first-child{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.card:focus-within .card-media img,.card:hover img{transform:none}
+  .hero{border-radius:0}
+}
