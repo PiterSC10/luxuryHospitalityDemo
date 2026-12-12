@@ -97,3 +97,38 @@ dialog nav a:hover,dialog nav a[aria-current="page"]{
   .hero,.card:focus-within .card-media img,.card:hover img{transform:none}
   .hero{border-radius:0}
 }
+
+/* Continuous MAISON homepage */
+body:has(.maison-backdrop) .top{
+ position:fixed;transition:background-color .25s;
+}
+body:has(.maison-backdrop) .top.is-scrolled{background:#152825f5}
+.maison-backdrop{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,#14262040,#14262069),var(--maison-sea) center / cover no-repeat,#283b34;
+}
+body:has(.maison-backdrop){isolation:isolate}
+body:has(.maison-backdrop) #main > .section{
+ background:#f5f0e7e8;
+ scroll-margin-top:6.25rem;
+}
+body:has(.maison-backdrop) #main > .split{
+ background:#152825ee;
+ scroll-margin-top:6.25rem;
+}
+body:has(.maison-backdrop) #main > #maison{background:#152825d9;color:#fff4e6}
+body:has(.maison-backdrop) #maison :is(.eyebrow,.intro-link){color:#e5cda9}
+body:has(.maison-backdrop) #main > .maison-coast-window{
+ min-height:clamp(8rem,28svh,19rem);
+ background:transparent;
+}
+.hero{transform:none;border-radius:0}
+.hero img,.hero video{transform:scale(calc(1.065 - var(--frame,0)*.065))}
+.maison-more{margin-top:1.55rem}
+.maison-more summary{margin-bottom:1.1rem;width:max-content;max-width:100%;cursor:pointer}
+.maison-anchor:focus{outline:none}
+@media(max-width:650px){
+ .hero img,.hero video{transform:scale(calc(1.035 - var(--frame,0)*.035))}
+ body:has(.maison-backdrop) #main > :is(.section,.split){scroll-margin-top:5.15rem}
+}
+@media(prefers-reduced-motion:reduce){.hero img,.hero video{transform:none}}
