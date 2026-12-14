@@ -152,7 +152,6 @@ body:has(.maison-backdrop) #main > .maison-coast-window{min-height:clamp(4rem,14
 .maison-compass[hidden]{display:none}
 .maison-compass:empty::after{content:'✧';font-size:22px;color:#e6c997}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .has-maison-compass,.has-maison-compass img{cursor:none}
  .card-media:hover img{transform:scale(1.065)}
 }
 @media(max-width:650px){
@@ -164,3 +163,16 @@ body:has(.maison-backdrop) #main > .maison-coast-window{min-height:clamp(4rem,14
  .hero:after{background-color:transparent}
  .maison-compass{display:none}
 }
+
+/* Site-wide compass and wordmark entrance */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.maison-compass-active,html.maison-compass-active *{cursor:none!important}
+ .maison-compass.is-interactive{border-color:#f6dfa9;background:#152825}
+}
+.top .maison-wordmark-intro{animation:maison-wordmark-ignite .85s cubic-bezier(.2,.7,.25,1) both}
+@keyframes maison-wordmark-ignite{
+ 0%{clip-path:inset(0 0 100%);opacity:.25;filter:brightness(.7)}
+ 62%{clip-path:inset(0);opacity:1;filter:brightness(1.35) drop-shadow(0 0 5px #e6c997a0)}
+ 100%{clip-path:inset(0);opacity:1;filter:none}
+}
+@media(prefers-reduced-motion:reduce){.top .maison-wordmark-intro{animation:none}}
