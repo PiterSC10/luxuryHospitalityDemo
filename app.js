@@ -64,8 +64,8 @@ function home(){
  return `<div class="maison-backdrop" aria-hidden="true" style="--maison-sea:url(/luxuryHospitalityDemo/media/yacht.webp)"></div><section class="hero"><picture><source media="(max-width:650px)" srcset="/luxuryHospitalityDemo/media/poster-mobile.webp"><img fetchpriority="high" src="/luxuryHospitalityDemo/media/${brand.hero.poster}.webp" alt=""></picture><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="hero-copy"><span class="eyebrow">${t('Estancias privadas · Mediterráneo','Private escapes · Mediterranean')}</span><h1>${t('El arte de vivir<br><em>lo extraordinario.</em>','The art of<br><em>extraordinary living.</em>')}</h1><p>${t('Villas para compartir, días en el mar y experiencias privadas. De Ibiza a la Costa del Sol.','Villas to share, days at sea and private experiences. From Ibiza to the Costa del Sol.')}</p><div class="actions">${a('villas',t('Explorar villas','Explore villas'),'btn solid')}${a('contacto',t('Diseñar mi viaje','Design my escape'),'btn')}</div></div><div class="hero-bottom"><a href="#maison" class="eyebrow">${t('Descubrir','Discover')} ↓</a>${btn(t('Pausar vídeo','Pause video'),'video')}</div></section>
  <section class="section intro" id="maison"><div><span class="eyebrow">${escape(settings.name)}</span><h2>${t('El Mediterráneo, <em>a tu ritmo.</em>','The Mediterranean, <em>at your pace.</em>')}</h2></div><div><p>${t('Una casa para reunir a los tuyos, una cala a la que solo se llega por mar o una cena al aire libre. Elige cómo quieres pasar esos días y reúne tu viaje en una sola solicitud.','A home for the people you love, a cove reached only by sea or dinner outdoors. Choose how to spend your time and bring the trip together in one enquiry.')}</p><p><a class="intro-link" href="#experiencias">${t('Explorar experiencias','Explore experiences')}</a></p></div></section>
  <div class="maison-coast-window" aria-hidden="true"></div>
- ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
  ${collection('villas',t('Refugios privados.','Private retreats.'))}
+ ${showcase('experiencias','coast',t('Días que merecen recordarse.','Days worth remembering.'),t('De una travesía al amanecer a una mesa junto al mar.','From a crossing at sunrise to a table by the sea.'))}
  ${showcase('yates','yacht',t('El mar es tuyo.','The sea is yours.'),t('Encuentra una embarcación para un día de calas o una estancia a bordo.','Find a boat for a day in the coves or a longer stay aboard.'))}
  ${collection('yates',t('La colección náutica.','The yacht collection.'))}
  ${showcase('jets','jet',t('Tu viaje empieza en pista.','Your getaway begins on the runway.'),t('Diseña una ruta y simula una solicitud de vuelo privado.','Plan a route and simulate a private flight enquiry.'))}
@@ -351,3 +351,62 @@ queueScroll();
 if(!page&&location.hash){
  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
+
+const compassMedia=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const compass=document.createElement('span');
+compass.className='maison-compass';
+compass.hidden=true;
+compass.setAttribute('aria-hidden','true');
+document.body.append(compass);
+
+let compassTarget=null;
+let pointerFrame=0;
+let pointerPosition=null;
+function resetCompass(){
+ if(pointerFrame)cancelAnimationFrame(pointerFrame);
+ pointerFrame=0;
+ compassTarget?.classList.remove('has-maison-compass');
+ compassTarget?.style.removeProperty('--pointer-x');
+ compassTarget?.style.removeProperty('--pointer-y');
+ compassTarget=null;
+ compass.hidden=true;
+}
+function drawCompass(){
+ pointerFrame=0;
+ const {x,y}=pointerPosition;
+ const target=document.elementFromPoint(x,y);
+ const surface=target?.closest('.hero,.card-media');
+ if(!surface||target.closest('a:not(.card-media),button,input,select,textarea,summary,dialog')){
+   resetCompass();
+   return;
+ }
+ if(surface!==compassTarget){
+   resetCompass();
+   compassTarget=surface;
+   surface.classList.add('has-maison-compass');
+   const yacht=surface.closest('#yates')||surface.getAttribute('href')?.includes('/yates/');
+   compass.textContent=surface.matches('.hero')?'':yacht?t('Ver yate','View yacht'):t('Ver villa','View villa');
+   compass.hidden=false;
+ }
+ compass.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+ if(surface.matches('.hero')){
+   const bounds=surface.getBoundingClientRect();
+   surface.style.setProperty('--pointer-x',`${((x-bounds.left)/bounds.width-.5)*12}px`);
+   surface.style.setProperty('--pointer-y',`${((y-bounds.top)/bounds.height-.5)*8}px`);
+ }
+}
+document.addEventListener('pointermove',event=>{
+ if(!compassMedia.matches||event.pointerType!=='mouse')return;
+ pointerPosition={x:event.clientX,y:event.clientY};
+ if(!pointerFrame)pointerFrame=requestAnimationFrame(drawCompass);
+},{passive:true});
+function clearCompass(){
+ pointerPosition=null;
+ resetCompass();
+}
+document.documentElement.addEventListener('pointerleave',clearCompass);
+compassMedia.addEventListener('change',clearCompass);
+window.addEventListener('scroll',()=>{
+ if(pointerPosition&&!pointerFrame)pointerFrame=requestAnimationFrame(drawCompass);
+},{passive:true});
+window.addEventListener('blur',clearCompass);
