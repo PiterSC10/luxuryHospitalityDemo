@@ -132,3 +132,35 @@ body:has(.maison-backdrop) #main > .maison-coast-window{
  body:has(.maison-backdrop) #main > :is(.section,.split){scroll-margin-top:5.15rem}
 }
 @media(prefers-reduced-motion:reduce){.hero img,.hero video{transform:none}}
+
+/* Coastal motion and the desktop compass */
+.hero img,.hero video{
+ transform:translate3d(var(--pointer-x,0px),calc(var(--pointer-y,0px) - var(--frame,0)*12px),0)
+   scale(calc(1.075 - var(--frame,0)*.05));
+ transition:transform .28s ease-out;
+}
+.hero video{transition:opacity .45s,transform .28s ease-out}
+.hero:after{background-color:rgba(12,28,23,calc(var(--frame,0)*.27))}
+.hero-copy{transform:translateY(calc(var(--frame,0)*-15px))}
+body:has(.maison-backdrop) #main > .maison-coast-window{min-height:clamp(4rem,14svh,10rem)}
+.maison-compass{
+ position:fixed;top:0;left:0;z-index:20;pointer-events:none;
+ display:grid;place-items:center;min-width:42px;height:42px;padding:0 12px;
+ border:1px solid #e6c997;border-radius:999px;background:#152825d9;color:#fff4dc;
+ font:600 10px/1 var(--sans);white-space:nowrap;letter-spacing:.035em;
+}
+.maison-compass[hidden]{display:none}
+.maison-compass:empty::after{content:'✧';font-size:22px;color:#e6c997}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .has-maison-compass,.has-maison-compass img{cursor:none}
+ .card-media:hover img{transform:scale(1.065)}
+}
+@media(max-width:650px){
+ .hero img,.hero video{transform:scale(calc(1.035 - var(--frame,0)*.03))}
+ .hero-copy{transform:translateY(calc(var(--frame,0)*-6px))}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero img,.hero video,.hero-copy{transform:none;transition:none}
+ .hero:after{background-color:transparent}
+ .maison-compass{display:none}
+}
