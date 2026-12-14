@@ -347,6 +347,7 @@ window.addEventListener('scroll',queueScroll,{passive:true});
 window.addEventListener('resize',queueScroll,{passive:true});
 motion.addEventListener('change',queueScroll);
 render();
+$('.top .wordmark')?.classList.add('maison-wordmark-intro');
 queueScroll();
 if(!page&&location.hash){
  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
@@ -359,40 +360,41 @@ compass.hidden=true;
 compass.setAttribute('aria-hidden','true');
 document.body.append(compass);
 
-let compassTarget=null;
 let pointerFrame=0;
 let pointerPosition=null;
 function resetCompass(){
  if(pointerFrame)cancelAnimationFrame(pointerFrame);
  pointerFrame=0;
- compassTarget?.classList.remove('has-maison-compass');
- compassTarget?.style.removeProperty('--pointer-x');
- compassTarget?.style.removeProperty('--pointer-y');
- compassTarget=null;
+ const hero=$('.hero');
+ hero?.style.removeProperty('--pointer-x');
+ hero?.style.removeProperty('--pointer-y');
+ document.documentElement.classList.remove('maison-compass-active');
  compass.hidden=true;
 }
 function drawCompass(){
  pointerFrame=0;
  const {x,y}=pointerPosition;
  const target=document.elementFromPoint(x,y);
- const surface=target?.closest('.hero,.card-media');
- if(!surface||target.closest('a:not(.card-media),button,input,select,textarea,summary,dialog')){
-   resetCompass();
-   return;
- }
- if(surface!==compassTarget){
-   resetCompass();
-   compassTarget=surface;
-   surface.classList.add('has-maison-compass');
-   const yacht=surface.closest('#yates')||surface.getAttribute('href')?.includes('/yates/');
-   compass.textContent=surface.matches('.hero')?'':yacht?t('Ver yate','View yacht'):t('Ver villa','View villa');
-   compass.hidden=false;
- }
+ if(!target){resetCompass();return;}
+
+ const container=target.closest('dialog[open]')||document.body;
+ if(compass.parentNode!==container)container.append(compass);
+ const card=target.closest('.card-media');
+ const yacht=card?.getAttribute('href')?.includes('/yates/');
+ compass.textContent=card?(yacht?t('Ver yate','View yacht'):t('Ver villa','View villa')):'';
+ compass.classList.toggle('is-interactive',Boolean(target.closest('a,button,input,select,textarea,summary')));
  compass.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
- if(surface.matches('.hero')){
-   const bounds=surface.getBoundingClientRect();
-   surface.style.setProperty('--pointer-x',`${((x-bounds.left)/bounds.width-.5)*12}px`);
-   surface.style.setProperty('--pointer-y',`${((y-bounds.top)/bounds.height-.5)*8}px`);
+ compass.hidden=false;
+ document.documentElement.classList.add('maison-compass-active');
+
+ const hero=$('.hero');
+ if(hero?.contains(target)&&!target.closest('a,button')){
+   const bounds=hero.getBoundingClientRect();
+   hero.style.setProperty('--pointer-x',`${((x-bounds.left)/bounds.width-.5)*12}px`);
+   hero.style.setProperty('--pointer-y',`${((y-bounds.top)/bounds.height-.5)*8}px`);
+ }else{
+   hero?.style.removeProperty('--pointer-x');
+   hero?.style.removeProperty('--pointer-y');
  }
 }
 document.addEventListener('pointermove',event=>{
@@ -410,3 +412,4 @@ window.addEventListener('scroll',()=>{
  if(pointerPosition&&!pointerFrame)pointerFrame=requestAnimationFrame(drawCompass);
 },{passive:true});
 window.addEventListener('blur',clearCompass);
+modal.addEventListener('close',clearCompass);
